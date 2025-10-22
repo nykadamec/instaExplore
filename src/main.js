@@ -55,8 +55,8 @@ const proxyCountry = input?.proxy_country || 'US';
 // Create proxy configuration for Apify runtime
 const proxyConfiguration = isApify ? 
     await Actor.createProxyConfiguration({
-        country: proxyCountry,
-        groups: ['RESIDENTIAL']
+        groups: ['RESIDENTIAL'],
+        countryCodes: [proxyCountry]
     }) : null;
 
 // Create crawler configuration
